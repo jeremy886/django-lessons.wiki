@@ -13,7 +13,8 @@ My name is Josh.
 
 ```
 
-# Use a dot to access dictionary keys, attributes, methods, or indices of an object.
+# use a dot
+Use a dot to access dictionary keys, attributes, methods, or indices of an object.
 ## Example 1: Dictionary
 ```
 >>> from django.template import Template, Context
@@ -32,6 +33,7 @@ My name is Josh.
 'The month is 10 and the year is 2016.'
 
 ## Example 3: Object
+
 ```
 >>> t = Template('Hello, {{person.first_name}} {{person.last_name}}.')
 >>> from django.template import Template, Context
@@ -43,4 +45,12 @@ My name is Josh.
 >>> c = Context({'person':Person('Jimmy','Chen')})
 >>> t.render(c)
 'Hello, Jimmy Chen.'
+
 ```
+
+Dot lookups can be summarized like this: when the template system encounters
+a dot in a variable name, it tries the following lookups, in this order:
+* Dictionary lookup (e.g., foo["bar"])
+* Attribute lookup (e.g., foo.bar)
+* Method call (e.g., foo.bar())
+* List-index lookup (e.g., foo[2])
